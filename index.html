@@ -1,0 +1,375 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Equipment Checkout System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Main container - wraps everything -->
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <h1>📦 Campus Equipment Checkout System</h1>
+            <p>Manage your media lab equipment with Sherylife</p>
+        </header>
+
+        <!-- SECTION 1: USER REGISTRATION FORM -->
+        <section class="card">
+            <h2>👤 User Registration</h2>
+            
+            <!-- Form group: groups related inputs -->
+            <div class="form-group">
+                
+                <!-- Input for user's full name -->
+                <input 
+                    type="text" 
+                    id="userName" 
+                    placeholder="Full Name (e.g., Alice Johnson)"
+                >
+                
+                <!-- Dropdown to select role -->
+                <select id="userRole">
+                    <option value="student">Student (Limit: 2 items, 3 days)</option>
+                    <option value="staff">Staff (Limit: 4 items, 7 days)</option>
+                </select>
+                
+                <!-- Register button -->
+                <button onclick="registerUser()" class="btn-primary">
+                    Register User
+                </button>
+                
+            </div>
+        </section>
+
+        <!-- SECTION 2: REGISTERED USERS TABLE -->
+        <section class="card">
+            <h2>👥 Registered Users</h2>
+            
+            <!-- Table container allows scrolling on small screens -->
+            <div class="table-container">
+                <table>
+                    <!-- Table header (column names) -->
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Items Borrowed</th>
+                            <th>Borrow Limit</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    
+                    <!-- Table body (data rows) -->
+                    <!-- JavaScript will fill this dynamically -->
+                    <tbody id="usersTableBody">
+                        <!-- Example row (will be replaced by JavaScript) -->
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #999;">
+                                No users registered yet
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================================ -->
+        <!-- SECTION 2: EQUIPMENT MANAGEMENT -->
+        <!-- ================================ -->
+        
+        <!-- Add Equipment Form -->
+        <section class="card">
+            <h2>➕ Add Equipment (Admin)</h2>
+            
+            <div class="form-group">
+                <!-- Item ID input -->
+                <input 
+                    type="text" 
+                    id="itemId" 
+                    placeholder="Item ID (e.g., C001)"
+                >
+                
+                <!-- Item name input -->
+                <input 
+                    type="text" 
+                    id="itemName" 
+                    placeholder="Equipment Name (e.g., Canon Camera)"
+                >
+                
+                <!-- Category dropdown -->
+                <select id="itemCategory">
+                    <option value="">-- Select Category --</option>
+                    <option value="laptop">Laptop</option>
+                    <option value="camera">Camera</option>
+                    <option value="microphone">Microphone</option>
+                </select>
+                
+                <!-- Stock quantity input -->
+                <input 
+                    type="number" 
+                    id="itemStock" 
+                    placeholder="Total Stock" 
+                    min="1" 
+                    value="1"
+                >
+                
+                <!-- Add button -->
+                <button onclick="addEquipment()" class="btn-primary">
+                    Add Equipment
+                </button>
+            </div>
+        </section>
+
+        <!-- Equipment Inventory Table -->
+        <section class="card">
+            <h2>📦 Equipment Inventory</h2>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Total Stock</th>
+                            <th>Available</th>
+                            <th>Checked Out</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    
+                    <tbody id="itemsTableBody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: #999;">
+                                No equipment added yet
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================================ -->
+        <!-- SECTION 3: CHECKOUT EQUIPMENT -->
+        <!-- ================================ -->
+        
+        <section class="card">
+            <h2>📤 Checkout Equipment</h2>
+            
+            <div class="form-group">
+                <!-- User selection dropdown -->
+                <select id="checkoutUser">
+                    <option value="">-- Select User --</option>
+                    <!-- JavaScript will fill this with users -->
+                </select>
+                
+                <!-- Item selection dropdown -->
+                <select id="checkoutItem">
+                    <option value="">-- Select Item --</option>
+                    <!-- JavaScript will fill this with available items -->
+                </select>
+                
+                <!-- Quantity input -->
+                <input 
+                    type="number" 
+                    id="checkoutQuantity" 
+                    placeholder="Quantity" 
+                    min="1" 
+                    value="1"
+                >
+                
+                <!-- Checkout button -->
+                <button onclick="processCheckout()" class="btn-success">
+                    Checkout Equipment
+                </button>
+            </div>
+        </section>
+
+        <!-- Active Checkouts Table -->
+        <section class="card">
+            <h2>📋 Active Checkouts</h2>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Item ID</th>
+                            <th>Item Name</th>
+                            <th>Qty</th>
+                            <th>Checkout Date</th>
+                            <th>Due Date</th>
+                            <th>Days Until Due</th>
+                            <th>Status</th>
+                            <th>Current Fee</th>
+                        </tr>
+                    </thead>
+                    
+                    <tbody id="activeCheckoutsTableBody">
+                        <tr>
+                            <td colspan="11" style="text-align: center; color: #999;">
+                                No active checkouts
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================================ -->
+        <!-- SECTION 4: RETURN EQUIPMENT -->
+        <!-- ================================ -->
+        
+        <section class="card">
+            <h2>📥 Return Equipment</h2>
+            
+            <div class="form-group">
+                <!-- Checkout ID input -->
+                <input 
+                    type="number" 
+                    id="returnCheckoutId" 
+                    placeholder="Enter Checkout ID" 
+                    min="1"
+                >
+                
+                <!-- Return button -->
+                <button onclick="processReturn()" class="btn-warning">
+                    Process Return
+                </button>
+            </div>
+            
+            <!-- Return result message -->
+            <div id="returnMessage" class="message"></div>
+        </section>
+
+        <!-- Checkout History Table (All records) -->
+        <section class="card">
+            <h2>📚 Complete Checkout History</h2>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Item ID</th>
+                            <th>Item Name</th>
+                            <th>Quantity</th>
+                            <th>Checkout Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>On Time?</th>
+                            <th>Fee</th>
+                        </tr>
+                    </thead>
+                    
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td colspan="11" style="text-align: center; color: #999;">
+                                No checkout history
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================================ -->
+        <!-- SECTION 5: BUSINESS REPORTS -->
+        <!-- ================================ -->
+        
+        <section class="card">
+            <h2>📊 Business Reports Dashboard</h2>
+            
+            <!-- Stats Grid -->
+            <div class="reports-grid">
+                
+                <!-- Revenue Card -->
+                <div class="report-card">
+                    <h3>💰 Total Revenue</h3>
+                    <p class="report-value" id="totalRevenue">$0</p>
+                    <p class="report-label">From late fees</p>
+                </div>
+                
+                <!-- Total Items Card -->
+                <div class="report-card">
+                    <h3>📦 Total Equipment</h3>
+                    <p class="report-value" id="totalItems">0</p>
+                    <p class="report-label">Items in inventory</p>
+                </div>
+                
+                <!-- Available Items Card -->
+                <div class="report-card">
+                    <h3>✅ Available Now</h3>
+                    <p class="report-value" id="availableItems">0</p>
+                    <p class="report-label">Ready to borrow</p>
+                </div>
+                
+                <!-- Total Users Card -->
+                <div class="report-card">
+                    <h3>👥 Total Users</h3>
+                    <p class="report-value" id="totalUsers">0</p>
+                    <p class="report-label">Registered users</p>
+                </div>
+                
+                <!-- Active Checkouts Card -->
+                <div class="report-card">
+                    <h3>📋 Active Checkouts</h3>
+                    <p class="report-value" id="activeCheckoutsCount">0</p>
+                    <p class="report-label">Currently borrowed</p>
+                </div>
+                
+                <!-- Overdue Items Card -->
+                <div class="report-card">
+                    <h3>⚠️ Overdue Items</h3>
+                    <p class="report-value" id="overdueCount">0</p>
+                    <p class="report-label">Need attention</p>
+                </div>
+                
+                <!-- Completed Checkouts Card -->
+                <div class="report-card">
+                    <h3>✅ Completed</h3>
+                    <p class="report-value" id="completedCount">0</p>
+                    <p class="report-label">Total returns</p>
+                </div>
+                
+                <!-- On-Time Percentage Card -->
+                <div class="report-card">
+                    <h3>📈 On-Time Rate</h3>
+                    <p class="report-value" id="onTimePercentage">0%</p>
+                    <p class="report-label">Return punctuality</p>
+                </div>
+                
+            </div>
+            
+            <!-- Most Borrowed Items Section -->
+            <div class="popular-items-section">
+                <h3>🏆 Most Borrowed Equipment</h3>
+                <div id="popularItemsList">
+                    <p style="color: #999; text-align: center;">No borrowing history yet</p>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>Campus Equipment Checkout System © 2025 | Built with ❤️ with Sherylife for Learning</p>
+        </footer>
+
+    </div>
+
+    <!-- Load JavaScript (we'll create this later) -->
+    <script type="module" src="main.js"></script>
+    
+</body>
+</html>
